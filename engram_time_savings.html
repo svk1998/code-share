@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engram — Estimated Time Savings</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#5b6475; --line:#e2e7ef; --panel:#f6f8fb; --accent:#087f5b; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:#fff; color:var(--ink); font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:850px; margin:0 auto; padding:32px 20px 48px; }
+    h1 { font-size:clamp(1.7rem,4vw,2.3rem); line-height:1.15; margin:0 0 10px; }
+    h2 { font-size:1.2rem; margin:28px 0 12px; }
+    p { margin:8px 0 14px; }
+    .muted { color:var(--muted); }
+    .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:20px 0; }
+    .card { border:1px solid var(--line); border-radius:14px; padding:16px; background:var(--panel); }
+    .label { color:var(--muted); font-size:.9rem; }
+    .value { font-size:1.65rem; font-weight:750; margin-top:4px; }
+    .green { color:var(--accent); }
+    table { width:100%; border-collapse:collapse; margin:10px 0 18px; font-size:.95rem; }
+    th,td { text-align:left; padding:10px 9px; border-bottom:1px solid var(--line); }
+    th { background:var(--panel); }
+    .calculator { border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:12px; }
+    .field { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; margin:14px 0 6px; }
+    input[type=range] { width:100%; accent-color:var(--accent); }
+    output { font-weight:700; }
+    .results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .result { background:var(--panel); border-radius:10px; padding:12px; }
+    .result strong { display:block; font-size:1.25rem; }
+    .note { font-size:.9rem; color:var(--muted); }
+    footer { margin-top:28px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    @media (max-width:600px) { main { padding:24px 14px; } .cards,.results { grid-template-columns:1fr; } table { font-size:.82rem; } th,td { padding:8px 5px; } }
+    @media print { main { max-width:none; padding:0; } .calculator input,.reset { display:none; } body { font-size:12pt; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Engram: Estimated Time Savings</h1>
+  <p class="muted">Using Engram shared memory across Codex, Cline, and Gemini CLI.</p>
+  <p>Memory may reduce repeated project explanations, repository exploration, and rediscovery of past decisions. These are planning estimates, not measured benchmarks.</p>
+
+  <h2>Base-case estimate</h2>
+  <div class="cards">
+    <div class="card"><div class="label">Per switch</div><div class="value">4 min</div></div>
+    <div class="card"><div class="label">Per working day</div><div class="value green">24 min</div><div class="label">6 switches/day</div></div>
+    <div class="card"><div class="label">Per year</div><div class="value green">104 hours</div><div class="label">≈ 13 eight-hour workdays</div></div>
+  </div>
+  <p class="note">Assumptions: 6 switches per working day, 4 minutes saved per switch, 22 working days/month, and 260 working days/year.</p>
+
+  <h2>Scenarios</h2>
+  <table>
+    <thead><tr><th>Scenario</th><th>Switches/day</th><th>Saved/switch</th><th>Daily</th><th>Monthly</th><th>Yearly</th></tr></thead>
+    <tbody>
+      <tr><td>Light</td><td>4</td><td>2 min</td><td>8 min</td><td>2.9 hrs</td><td>34.7 hrs</td></tr>
+      <tr><td>Base</td><td>6</td><td>4 min</td><td>24 min</td><td>8.8 hrs</td><td>104 hrs</td></tr>
+      <tr><td>Heavy</td><td>10</td><td>6 min</td><td>60 min</td><td>22 hrs</td><td>260 hrs</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Personal estimate calculator</h2>
+  <div class="calculator">
+    <div class="field"><label for="switches">Agent switches per working day</label><output id="switchesOut" for="switches">6</output></div>
+    <input id="switches" type="range" min="1" max="20" value="6">
+    <div class="field"><label for="minutes">Minutes saved per switch</label><output id="minutesOut" for="minutes">4 min</output></div>
+    <input id="minutes" type="range" min="1" max="10" value="4">
+    <div class="field"><label for="days">Working days per month</label><output id="daysOut" for="days">22</output></div>
+    <input id="days" type="range" min="18" max="26" value="22">
+    <div class="results" aria-live="polite">
+      <div class="result"><span class="label">Daily</span><strong id="daily">24 min</strong></div>
+      <div class="result"><span class="label">Monthly</span><strong id="monthly">8.8 hours</strong></div>
+      <div class="result"><span class="label">Yearly</span><strong id="yearly">104.0 hours</strong></div>
+    </div>
+    <p class="note">Yearly estimate uses 260 working days. Actual savings depend on task complexity, memory quality, and time spent checking retrieved context.</p>
+    <button class="reset" id="reset" type="button">Reset estimate</button>
+  </div>
+
+  <h2>How to validate</h2>
+  <ol>
+    <li>Track context-rebuilding time for one week without shared memory.</li>
+    <li>Repeat comparable tasks with shared memory enabled.</li>
+    <li>Subtract time spent correcting or verifying memory from time saved.</li>
+  </ol>
+  <footer>Recommendation: use 4 minutes saved per switch as an initial hypothesis, then replace it with your measured average.</footer>
+</main>
+<script>
+  const switches = document.getElementById('switches');
+  const minutes = document.getElementById('minutes');
+  const days = document.getElementById('days');
+  function update() {
+    const s = Number(switches.value), m = Number(minutes.value), d = Number(days.value);
+    const daily = s * m;
+    document.getElementById('switchesOut').textContent = s;
+    document.getElementById('minutesOut').textContent = m + ' min';
+    document.getElementById('daysOut').textContent = d;
+    document.getElementById('daily').textContent = daily + ' min';
+    document.getElementById('monthly').textContent = (daily * d / 60).toFixed(1) + ' hours';
+    document.getElementById('yearly').textContent = (daily * 260 / 60).toFixed(1) + ' hours';
+  }
+  [switches, minutes, days].forEach(el => el.addEventListener('input', update));
+  document.getElementById('reset').addEventListener('click', () => {
+    switches.value = 6; minutes.value = 4; days.value = 22; update();
+  });
+  update();
+</script>
+</body>
+</html>
