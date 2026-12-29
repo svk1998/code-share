@@ -1,0 +1,47 @@
+# LiteLLM proxy config (v1.115.1)
+# Edit the lines marked CHANGE. Secrets come from .env via docker-compose.
+
+model_list:
+  # Main model. Two entries with the same model_name are load balanced.
+  - model_name: qwen-main                    # CHANGE: name your clients will call
+    litellm_params:
+      model: hosted_vllm/Qwen/Qwen3-32B      # CHANGE: hosted_vllm/<vLLM served model name>
+      api_base: http://gpu-node-1:8000/v1    # CHANGE: vLLM on this same host = http://host.docker.internal:8000/v1
+      api_key: os.environ/VLLM_API_KEY
+
+  # Second replica. Delete this entry if you have only one server.
+  - model_name: qwen-main
+    litellm_params:
+      model: hosted_vllm/Qwen/Qwen3-32B      # CHANGE
+      api_base: http://gpu-node-2:8000/v1    # CHANGE
+      api_key: os.environ/VLLM_API_KEY
+
+  # Fallback model. If you delete it, also delete "fallbacks" below.
+  - model_name: qwen-small
+    litellm_params:
+      model: hosted_vllm/Qwen/Qwen3-8B       # CHANGE
+      api_base: http://gpu-node-3:8000/v1    # CHANGE
+      api_key: os.environ/VLLM_API_KEY
+
+litellm_settings:
+  drop_params: true          # drop params the model doesn't support
+  request_timeout: 600       # seconds
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  allowed_fails: 3           # failures before a deployment is cooled down
+  cooldown_time: 30          # seconds
+  fallbacks:
+    - qwen-main: ["qwen-small"]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+
+  # UI: AI Gateway only
+  enable_chat_ui: false      # turn off Chat
+  enable_moyai_ui: false     # remove Moyai
+
+# Lens, MCP Servers, Search Tools and Skills are hidden from internal users
+# through UI Settings > Page Visibility Configuration, not in this file.
