@@ -1,0 +1,36 @@
+# LiteLLM gateway
+
+LiteLLM proxy v1.115.1 with Postgres, routing to self-hosted vLLM servers.
+
+## Setup
+
+1. Edit the lines marked `CHANGE` in `config.yaml` (model names and vLLM addresses).
+2. Create a `.env` file in this folder. Do not commit it.
+
+   ```bash
+   LITELLM_MASTER_KEY=sk-<random>
+   LITELLM_SALT_KEY=sk-<another-random>   # never change after first start
+   POSTGRES_PASSWORD=<random-hex>
+   VLLM_API_KEY=<key, or any dummy value>
+   ```
+
+   Generate each random value with `openssl rand -hex 32`.
+
+3. Start it:
+
+   ```bash
+   docker compose up -d
+   ```
+
+4. Open `http://localhost:4000/ui` and log in as `admin` with the master key.
+
+## Limit pages for internal users
+
+Run once after the first start. Admins still see every page.
+
+```bash
+curl -X PATCH "http://localhost:4000/update/ui_settings" \
+  -H "Authorization: Bearer <master-key>" \
+  -H "Content-Type: application/json" \
+  -d '{"enabled_ui_pages_internal_users": ["api-keys", "new_usage", "logs", "teams"]}'
+```
