@@ -21,3 +21,15 @@ html:not([data-litellm-admin])[data-litellm-page="playground"]
   [role="tablist"]:not([role="tabpanel"] [role="tablist"]) ~ [role="tabpanel"]:nth-child(n + 3) {
   display: none !important;
 }
+
+/* AI Infra colours: buttons, badges and highlights */
+html:not(.dark) {
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --sidebar-primary: #0f766e;
+}
+html.dark {
+  --primary: #2dd4bf;
+  --primary-foreground: #0b1220;
+  --sidebar-primary: #2dd4bf;
+}

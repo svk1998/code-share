@@ -43,3 +43,9 @@ curl -X PATCH "http://localhost:4000/update/ui_settings" \
   -H "Content-Type: application/json" \
   -d '{"enabled_ui_pages_internal_users": ["api-keys", "llm-playground", "new_usage", "logs", "teams"]}'
 ```
+
+## Branding
+
+- Logo and tab icon: replace the PNG files in `branding/`.
+- Tab title: `sub_filter` line in `nginx/default.conf`.
+- Colours: end of `nginx/custom-ui.css`.
