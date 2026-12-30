@@ -62,3 +62,20 @@ img[src$="/litellm_logo_dark.png"] {
 img[src*="/get_image"][src*="variant=monogram"] {
   content: url("/ui-custom/icon.png?v=1");
 }
+
+/* Home page: hide "What's new in LiteLLM?" and the Updates feed for internal
+   users, and let the rest use the full width. */
+html:not([data-litellm-admin]) [data-testid="home-whats-new"],
+html:not([data-litellm-admin]) [data-testid="home-updates"] {
+  display: none !important;
+}
+html:not([data-litellm-admin]) div:has(> [data-testid="home-updates"]) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* Workspace dropdown at the top left: keep only the first item, AI Gateway. */
+html:not([data-litellm-admin])
+  body:has(button[aria-label^="Switch workspace"][aria-expanded="true"])
+  [role="menu"] > [role="menuitem"]:not(:first-child) {
+  display: none !important;
+}

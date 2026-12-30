@@ -28,6 +28,7 @@ LiteLLM proxy v1.115.1 with Postgres, routing to self-hosted vLLM servers.
 
 - `key_policy.py` enforces it: only key name and models, and type AI APIs.
 - `nginx/` hides the other form fields, and every Playground tab except Chat.
+  It also hides LiteLLM news on Home and the extra workspaces in the dropdown.
   Admins still see everything.
 - Defaults and limits for new keys are in `config.yaml`.
 
