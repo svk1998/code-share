@@ -42,6 +42,7 @@ general_settings:
   # UI: AI Gateway only
   enable_chat_ui: false      # turn off Chat
   enable_moyai_ui: false     # remove Moyai
+  # disable_blog_posts: true # hide What's new and Updates; uncomment on v1.116.0 or later
 
 # Lens, MCP Servers, Search Tools and Skills are hidden from internal users
 # through UI Settings > Page Visibility Configuration, not in this file.
