@@ -24,6 +24,11 @@ LiteLLM proxy v1.115.1 with Postgres, routing to self-hosted vLLM servers.
 
 4. Open `http://localhost:4000/ui` and log in as `admin` with the master key.
 
+## Limit key creation for internal users
+
+`key_policy.py` lets internal users set only the key name and models. Defaults
+and limits for new keys are in `config.yaml`. Keep all files in this folder.
+
 ## Limit pages for internal users
 
 Run once after the first start. Admins still see every page.
