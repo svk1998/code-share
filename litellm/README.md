@@ -27,10 +27,11 @@ LiteLLM proxy v1.115.1 with Postgres, routing to self-hosted vLLM servers.
 ## Limit key creation for internal users
 
 - `key_policy.py` enforces it: only key name and models, and type AI APIs.
-- `nginx/` hides the other form fields. Admins still see the full form.
+- `nginx/` hides the other form fields, and every Playground tab except Chat.
+  Admins still see everything.
 - Defaults and limits for new keys are in `config.yaml`.
 
-Keep the folder structure as it is. Recheck the form after upgrading LiteLLM.
+Keep the folder structure as it is. Recheck the form and tabs after upgrading LiteLLM.
 
 ## Limit pages for internal users
 
@@ -40,5 +41,5 @@ Run once after the first start. Admins still see every page.
 curl -X PATCH "http://localhost:4000/update/ui_settings" \
   -H "Authorization: Bearer <master-key>" \
   -H "Content-Type: application/json" \
-  -d '{"enabled_ui_pages_internal_users": ["api-keys", "new_usage", "logs", "teams"]}'
+  -d '{"enabled_ui_pages_internal_users": ["api-keys", "llm-playground", "new_usage", "logs", "teams"]}'
 ```

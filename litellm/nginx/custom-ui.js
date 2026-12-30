@@ -1,5 +1,5 @@
-// Marks the page when the signed-in user is an admin, so simple-key-form.css
-// leaves the full Create New Key form in place for them.
+// Marks the page for custom-ui.css: whether the signed-in user is an admin
+// (admins keep the full interface), and which page is open.
 (function () {
   var lastToken = null;
 
@@ -39,6 +39,22 @@
       .catch(function () {});
   }
 
+  function markPage() {
+    var match = location.pathname.match(/\/ui\/([^/]+)/);
+    document.documentElement.setAttribute("data-litellm-page", match ? match[1] : "");
+  }
+
+  ["pushState", "replaceState"].forEach(function (name) {
+    var original = history[name];
+    history[name] = function () {
+      var result = original.apply(this, arguments);
+      markPage();
+      return result;
+    };
+  });
+  window.addEventListener("popstate", markPage);
+
+  markPage();
   check();
   setInterval(check, 1000); // picks up sign-in and sign-out
 })();

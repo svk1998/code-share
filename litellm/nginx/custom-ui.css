@@ -1,0 +1,23 @@
+/* Create New Key form: show only Key Name and Models.
+   Applies to everyone except admins (custom-ui.js marks admins). */
+
+/* Hide every section except Key Details and the Create Key button. */
+html:not([data-litellm-admin]) [role="dialog"] form:has(#key_alias):has(#key_type)
+  > div:not(:has(#key_alias)):not(:has(button[type="submit"])),
+
+/* Hide Key Type. It stays on its default, AI APIs. */
+html:not([data-litellm-admin]) [role="dialog"] form:has(#key_alias):has(#key_type)
+  [data-slot="field"]:has(#key_type) {
+  display: none !important;
+}
+
+/* Playground: keep only the first tab, Chat. The :not() parts leave smaller
+   tab groups inside the Chat tab alone. */
+html:not([data-litellm-admin])[data-litellm-page="playground"]
+  [role="tablist"]:not([role="tabpanel"] [role="tablist"]) > [role="tab"]:not(:first-of-type),
+
+/* Also blank the other tabs when opened from a direct link. */
+html:not([data-litellm-admin])[data-litellm-page="playground"]
+  [role="tablist"]:not([role="tabpanel"] [role="tablist"]) ~ [role="tabpanel"]:nth-child(n + 3) {
+  display: none !important;
+}

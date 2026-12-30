@@ -35,8 +35,8 @@ services:
       - "4000:80"
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - ./nginx/simple-key-form.css:/usr/share/nginx/ui-custom/simple-key-form.css:ro
-      - ./nginx/simple-key-form.js:/usr/share/nginx/ui-custom/simple-key-form.js:ro
+      - ./nginx/custom-ui.css:/usr/share/nginx/ui-custom/custom-ui.css:ro
+      - ./nginx/custom-ui.js:/usr/share/nginx/ui-custom/custom-ui.js:ro
     depends_on:
       litellm:
         condition: service_healthy
