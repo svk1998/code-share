@@ -2,8 +2,8 @@
 
 Used by LiteLLM through general_settings.custom_key_policy in config.yaml.
 Internal users may set only the fields in ALLOWED_FIELDS. Everything else must
-stay empty, or match the defaults and limits in config.yaml. Admins creating
-their own keys are not limited.
+stay empty, or match the defaults and limits in config.yaml. The key type must
+be AI APIs. Admins creating their own keys are not limited.
 """
 
 import litellm
@@ -18,6 +18,8 @@ ALLOWED_FIELDS = {
     "project_id",
     "key_type",
 }
+
+REQUIRED_KEY_TYPE = "llm_api"  # shown as "AI APIs" in the UI
 
 ADMIN_ROLES = {"proxy_admin"}
 
@@ -62,7 +64,9 @@ async def internal_user_key_policy(policy_request) -> dict:
         return {"decision": True}
 
     blocked = _blocked_fields(policy_request.request)
-    if not blocked:
+    key_type = policy_request.request.key_type
+    key_type_ok = getattr(key_type, "value", key_type) == REQUIRED_KEY_TYPE
+    if not blocked and key_type_ok:
         return {"decision": True}
 
     # LiteLLM always sets user_id for a non-admin's own key.
@@ -77,6 +81,9 @@ async def internal_user_key_policy(policy_request) -> dict:
 
     if role in ADMIN_ROLES:
         return {"decision": True}
+
+    if not key_type_ok:
+        return {"decision": False, "message": "Key type must be AI APIs (key_type: llm_api)."}
 
     return {
         "decision": False,

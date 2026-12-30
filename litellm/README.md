@@ -26,8 +26,11 @@ LiteLLM proxy v1.115.1 with Postgres, routing to self-hosted vLLM servers.
 
 ## Limit key creation for internal users
 
-`key_policy.py` lets internal users set only the key name and models. Defaults
-and limits for new keys are in `config.yaml`. Keep all files in this folder.
+- `key_policy.py` enforces it: only key name and models, and type AI APIs.
+- `nginx/` hides the other form fields. Admins still see the full form.
+- Defaults and limits for new keys are in `config.yaml`.
+
+Keep the folder structure as it is. Recheck the form after upgrading LiteLLM.
 
 ## Limit pages for internal users
 
