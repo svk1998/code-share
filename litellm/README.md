@@ -46,6 +46,7 @@ curl -X PATCH "http://localhost:4000/update/ui_settings" \
 
 ## Branding
 
-- Logo and tab icon: replace the PNG files in `branding/`.
+- Logo and tab icon: replace the PNG files in `branding/`, then raise `?v=1` to
+  `?v=2` in `nginx/custom-ui.css` so browsers load the new images.
 - Tab title: `sub_filter` line in `nginx/default.conf`.
 - Colours: end of `nginx/custom-ui.css`.

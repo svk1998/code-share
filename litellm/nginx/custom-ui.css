@@ -48,3 +48,17 @@ html[data-litellm-page="login"] h3 + p::after {
 html[data-litellm-page="login"] form [data-slot="tooltip-trigger"]:has(> button[disabled]) {
   display: none !important;
 }
+
+/* Logos. Set here with a version number so browsers cannot keep showing an old
+   cached logo. After changing the images, raise v=1 to v=2, and so on. */
+img[src*="/get_image"],
+img[src$="/litellm_logo.png"] {
+  content: url("/ui-custom/logo.png?v=1");
+}
+img[src*="/get_image?theme=dark"],
+img[src$="/litellm_logo_dark.png"] {
+  content: url("/ui-custom/logo-dark.png?v=1");
+}
+img[src*="/get_image"][src*="variant=monogram"] {
+  content: url("/ui-custom/icon.png?v=1");
+}
