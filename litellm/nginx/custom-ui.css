@@ -42,3 +42,9 @@ html[data-litellm-page="login"] h3 + p::after {
   content: "Sign in to AI Infra";
   font-size: 0.875rem;
 }
+
+/* Login page: hide "Login with SSO" while SSO is not set up. It comes back by
+   itself once SSO is configured. */
+html[data-litellm-page="login"] form [data-slot="tooltip-trigger"]:has(> button[disabled]) {
+  display: none !important;
+}
