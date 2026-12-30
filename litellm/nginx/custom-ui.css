@@ -1,0 +1,81 @@
+/* Create New Key form: show only Key Name and Models.
+   Applies to everyone except admins (custom-ui.js marks admins). */
+
+/* Hide every section except Key Details and the Create Key button. */
+html:not([data-litellm-admin]) [role="dialog"] form:has(#key_alias):has(#key_type)
+  > div:not(:has(#key_alias)):not(:has(button[type="submit"])),
+
+/* Hide Key Type. It stays on its default, AI APIs. */
+html:not([data-litellm-admin]) [role="dialog"] form:has(#key_alias):has(#key_type)
+  [data-slot="field"]:has(#key_type) {
+  display: none !important;
+}
+
+/* Playground: keep only the first tab, Chat. The :not() parts leave smaller
+   tab groups inside the Chat tab alone. */
+html:not([data-litellm-admin])[data-litellm-page="playground"]
+  [role="tablist"]:not([role="tabpanel"] [role="tablist"]) > [role="tab"]:not(:first-of-type),
+
+/* Also blank the other tabs when opened from a direct link. */
+html:not([data-litellm-admin])[data-litellm-page="playground"]
+  [role="tablist"]:not([role="tabpanel"] [role="tablist"]) ~ [role="tabpanel"]:nth-child(n + 3) {
+  display: none !important;
+}
+
+/* AI Infra colours: buttons, badges and highlights */
+html:not(.dark) {
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --sidebar-primary: #0f766e;
+}
+html.dark {
+  --primary: #2dd4bf;
+  --primary-foreground: #0b1220;
+  --sidebar-primary: #2dd4bf;
+}
+
+/* Login page: replace "Access your LiteLLM Admin UI." */
+html[data-litellm-page="login"] h3 + p {
+  font-size: 0;
+}
+html[data-litellm-page="login"] h3 + p::after {
+  content: "Sign in to AI Infra";
+  font-size: 0.875rem;
+}
+
+/* Login page: hide "Login with SSO" while SSO is not set up. It comes back by
+   itself once SSO is configured. */
+html[data-litellm-page="login"] form [data-slot="tooltip-trigger"]:has(> button[disabled]) {
+  display: none !important;
+}
+
+/* Logos. Set here with a version number so browsers cannot keep showing an old
+   cached logo. After changing the images, raise v=1 to v=2, and so on. */
+img[src*="/get_image"],
+img[src$="/litellm_logo.png"] {
+  content: url("/ui-custom/logo.png?v=1");
+}
+img[src*="/get_image?theme=dark"],
+img[src$="/litellm_logo_dark.png"] {
+  content: url("/ui-custom/logo-dark.png?v=1");
+}
+img[src*="/get_image"][src*="variant=monogram"] {
+  content: url("/ui-custom/icon.png?v=1");
+}
+
+/* Home page: hide "What's new in LiteLLM?" and the Updates feed for internal
+   users, and let the rest use the full width. */
+html:not([data-litellm-admin]) [data-testid="home-whats-new"],
+html:not([data-litellm-admin]) [data-testid="home-updates"] {
+  display: none !important;
+}
+html:not([data-litellm-admin]) div:has(> [data-testid="home-updates"]) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* Workspace dropdown at the top left: keep only the first item, AI Gateway. */
+html:not([data-litellm-admin])
+  body:has(button[aria-label^="Switch workspace"][aria-expanded="true"])
+  [role="menu"] > [role="menuitem"]:not(:first-child) {
+  display: none !important;
+}

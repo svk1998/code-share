@@ -3,16 +3,23 @@ services:
     image: ghcr.io/berriai/litellm:v1.115.1
     container_name: litellm
     restart: unless-stopped
-    ports:
-      - "4000:4000"
+    expose:
+      - "4000"   # reached through nginx only
     volumes:
       - ./config.yaml:/app/config.yaml:ro
+      - ./key_policy.py:/app/key_policy.py:ro
+      - ./branding:/app/branding:ro
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     environment:
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
       LITELLM_SALT_KEY: ${LITELLM_SALT_KEY}
       DATABASE_URL: postgresql://llmproxy:${POSTGRES_PASSWORD}@db:5432/litellm
       VLLM_API_KEY: ${VLLM_API_KEY}
+      LITELLM_OFFLINE_MODE: "true"   # no cost map, blog or release-check downloads
+      UI_LOGO_PATH: /app/branding/logo.png
+      UI_LOGO_PATH_DARK: /app/branding/logo-dark.png
+      LITELLM_FAVICON_URL: /app/branding/favicon.png
+      LITELLM_HIDE_DEFAULT_CREDENTIALS_HINT: "true"   # login page
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
@@ -24,6 +31,23 @@ services:
       timeout: 10s
       retries: 3
       start_period: 60s
+
+  nginx:
+    image: nginx:stable-alpine
+    container_name: litellm_nginx
+    restart: unless-stopped
+    ports:
+      - "4000:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/custom-ui.css:/usr/share/nginx/ui-custom/custom-ui.css:ro
+      - ./nginx/custom-ui.js:/usr/share/nginx/ui-custom/custom-ui.js:ro
+      - ./branding/favicon.png:/usr/share/nginx/ui-custom/icon.png:ro
+      - ./branding/logo.png:/usr/share/nginx/ui-custom/logo.png:ro
+      - ./branding/logo-dark.png:/usr/share/nginx/ui-custom/logo-dark.png:ro
+    depends_on:
+      litellm:
+        condition: service_healthy
 
   db:
     image: postgres:16
