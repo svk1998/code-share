@@ -33,3 +33,12 @@ html.dark {
   --primary-foreground: #0b1220;
   --sidebar-primary: #2dd4bf;
 }
+
+/* Login page: replace "Access your LiteLLM Admin UI." */
+html[data-litellm-page="login"] h3 + p {
+  font-size: 0;
+}
+html[data-litellm-page="login"] h3 + p::after {
+  content: "Sign in to AI Infra";
+  font-size: 0.875rem;
+}
